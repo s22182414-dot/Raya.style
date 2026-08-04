@@ -1,0 +1,6 @@
+{
+  "name": "Raya Style",
+  "description": "Qizlar uchun maxsus estetik briketlar, musiqiy pleyerlar va sovg'alar do'koni.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
