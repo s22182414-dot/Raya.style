@@ -1,9 +1,21 @@
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles, ArrowRight } from 'lucide-react';
+import { useState, useEffect } from 'react';
+
+const words = ["sovg'alar", "buyumlar", "chiroqlar", "aksessuarlar", "surprizlar"];
 
 export default function Hero() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setIndex((prevIndex) => (prevIndex + 1) % words.length);
+    }, 2400);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
-    <div className="relative min-h-[90vh] flex items-center overflow-hidden bg-stone-50 pt-32 lg:pt-20 pb-12">
+    <div className="relative min-h-[90vh] flex items-center overflow-hidden bg-stone-50 pt-36 sm:pt-40 lg:pt-32 pb-16">
       {/* Decorative gradient blobs */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-rose-100 rounded-full mix-blend-multiply filter blur-[80px] opacity-70 animate-float"></div>
       <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-rose-50 rounded-full mix-blend-multiply filter blur-[100px] opacity-80 animate-float" style={{ animationDelay: '2s' }}></div>
@@ -18,14 +30,30 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-rose-200 bg-white/50 backdrop-blur-sm text-rose-500 font-medium text-sm mb-8 shadow-sm">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-rose-200 bg-white/70 backdrop-blur-sm text-rose-500 font-medium text-sm mb-8 shadow-sm">
                 <Sparkles className="w-4 h-4" />
                 <span>Qizlar uchun eksklyuziv sovg'alar</span>
               </div>
               
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl text-stone-900 tracking-tight mb-6 leading-[1.1]">
+              <h1 className="text-5xl sm:text-6xl lg:text-7xl text-stone-900 tracking-tight mb-6 leading-[1.15]">
                 O'ziga xos va betakror <br />
-                <span className="italic font-light text-rose-400">sovg'alar</span> olami
+                <span className="inline-flex items-baseline justify-center lg:justify-start flex-wrap gap-x-2">
+                  <span className="inline-block relative">
+                    <AnimatePresence mode="wait">
+                      <motion.span
+                        key={words[index]}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -12 }}
+                        transition={{ duration: 0.35, ease: "easeInOut" }}
+                        className="italic font-light text-rose-400 inline-block"
+                      >
+                        {words[index]}
+                      </motion.span>
+                    </AnimatePresence>
+                  </span>
+                  <span>olami</span>
+                </span>
               </h1>
               
               <p className="text-lg sm:text-xl text-stone-500 mb-10 leading-relaxed font-light max-w-lg mx-auto lg:mx-0">
@@ -71,3 +99,4 @@ export default function Hero() {
     </div>
   );
 }
+
